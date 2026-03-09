@@ -1,0 +1,675 @@
+:root {
+    --bg-color: #2E4A35;
+    /* Chalkboard Green */
+    --text-color: #F7F7F7;
+    /* Chalk white */
+    --accent-color: #F8D83A;
+    /* School bus yellow */
+    --accent-light: #FFEB8A;
+    --danger-color: #E74C3C;
+    /* Grading red pen */
+    --wood-color: #A05A2C;
+    /* Desk wood frame */
+    --wood-light: #C07A4A;
+
+    --font-heading: 'Caveat Brush', cursive;
+    --font-body: 'Delius', cursive;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #1a2f22;
+    /* Darker wall behind chalkboard */
+    background-image: radial-gradient(#2E4A35 15%, transparent 16%), radial-gradient(#2E4A35 15%, transparent 16%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    color: var(--text-color);
+    font-family: var(--font-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    gap: 20px;
+    width: 98%;
+    max-width: 1600px;
+    height: 95vh;
+    padding: 20px;
+    background: #2E4A35;
+    /* Chalkboard base */
+    border: 15px solid var(--wood-color);
+    border-radius: 10px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), inset 0 0 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transform-origin: top left;
+    transition: transform 0.1s;
+}
+
+/* App detach and fall down effect (for heavy names) */
+.app-container.heavy-fall {
+    animation: breakAndFall 3s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+}
+
+@keyframes breakAndFall {
+    0% {
+        transform: rotate(0deg) translateY(0);
+    }
+
+    10% {
+        transform: rotate(5deg) translateY(20px);
+    }
+
+    20% {
+        transform: rotate(-3deg) translateY(40px);
+    }
+
+    30% {
+        transform: rotate(8deg) translateY(60px);
+    }
+
+    40% {
+        transform: rotate(-10deg) translateY(100px);
+    }
+
+    50% {
+        transform: rotate(15deg) translateY(300px);
+    }
+
+    100% {
+        transform: rotate(45deg) translateY(2000px);
+    }
+}
+
+/* Add chalk dust tray at the bottom */
+.app-container::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: -15px;
+    right: -15px;
+    height: 15px;
+    background: linear-gradient(to bottom, #8A4F2A, #6b3e21);
+    box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.2);
+    border-radius: 0 0 10px 10px;
+}
+
+/* SIDEBAR / NAME MANAGEMENT */
+.name-management {
+    flex: 0 0 300px;
+    border-right: 3px dashed rgba(255, 255, 255, 0.3);
+    padding-right: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.name-management h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--accent-light);
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.input-group,
+.controls-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+    color: var(--text-color);
+    padding: 10px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-group input:focus {
+    border-color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.name-list {
+    list-style: none;
+    margin-top: 10px;
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 5px;
+}
+
+.name-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 5px;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+    transition: background 0.2s, transform 0.1s;
+    font-size: 1.2rem;
+}
+
+.name-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.name-item.inactive .name-text {
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration: line-through;
+    text-decoration-color: var(--danger-color);
+    text-decoration-thickness: 3px;
+}
+
+.name-text {
+    flex: 1;
+    cursor: pointer;
+}
+
+.name-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.remove-btn,
+.toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.3rem;
+    opacity: 0.7;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.remove-btn:hover,
+.toggle-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* MAIN PANEL */
+.main-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HEADER */
+.theme-header {
+    width: 100%;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.theme-header h1 {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    color: var(--accent-color);
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+    line-height: 1;
+    letter-spacing: 2px;
+}
+
+.status-bar {
+    display: flex;
+    gap: 30px;
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    color: var(--text-color);
+}
+
+.highlight {
+    color: var(--accent-color);
+    font-size: 1.8rem;
+}
+
+/* SLOT MACHINE AREA */
+.slot-machine-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+}
+
+.slot-machine {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    border-radius: 10px;
+    border: 5px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 1100px;
+    height: 100%;
+    max-height: 600px;
+    position: relative;
+}
+
+/* The visual lines for winning rows - created via absolute pseudo elements injected by JS */
+.payline {
+    position: absolute;
+    background: rgba(248, 216, 58, 0.8);
+    /* Yellow highlighter */
+    z-index: 10;
+    pointer-events: none;
+    box-shadow: 0 0 10px var(--accent-color);
+    border-radius: 5px;
+    transition: opacity 0.3s;
+    opacity: 0;
+}
+
+.payline.active {
+    opacity: 1;
+}
+
+.slot {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 4px solid var(--wood-light);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2), 0 5px 10px rgba(0, 0, 0, 0.3);
+    color: #333;
+    /* Dark pencil lead text */
+}
+
+/* Optional chalk/marker font for slots */
+.slot-content {
+    font-family: var(--font-heading);
+    transition: transform 0.1s ease-in-out;
+    white-space: pre;
+    text-align: center;
+    word-break: break-word;
+    padding: 0 5px;
+}
+
+.slot-content.long-text {
+    font-size: 1.5rem;
+}
+
+/* Static WILD symbol styling - No animations */
+.slot-content.wild-symbol {
+    color: var(--danger-color);
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* Highlight winning slots */
+.slot.winner {
+    background-color: var(--accent-light);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px var(--accent-color);
+    z-index: 5;
+}
+
+/* Highlight near miss slots */
+.slot.near-miss {
+    background-color: #E8F8F5;
+    border-color: #1ABC9C;
+}
+
+.wild-transform-pop .slot-content {
+    animation: wildPop 0.5s ease-out forwards;
+}
+
+@keyframes wildPop {
+    0% {
+        transform: scale(1);
+        filter: brightness(1) drop-shadow(0 0 0px transparent);
+    }
+
+    50% {
+        transform: scale(1.3);
+        filter: brightness(1.5) drop-shadow(0 0 10px var(--accent-color));
+        color: var(--accent-color);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1) drop-shadow(0 0 0px transparent);
+        color: #333;
+    }
+}
+
+/* SPINNING ANIMATION CLASSES */
+.spinning-fast .slot-content {
+    animation: slotSpinFast 0.08s linear infinite;
+    color: transparent;
+    text-shadow: 0 0 5px #888;
+}
+
+@keyframes slotSpinFast {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+}
+
+/* BUTTONS */
+.theme-button {
+    margin-top: 30px;
+    background: var(--danger-color);
+    border: 3px solid #C0392B;
+    border-bottom-width: 8px;
+    border-radius: 10px;
+    color: white;
+    padding: 20px 60px;
+    font-size: 2.5rem;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+    transition: all 0.1s ease;
+}
+
+.theme-button:hover:not(:disabled) {
+    background: #E53935;
+    transform: translateY(2px);
+    border-bottom-width: 6px;
+}
+
+.theme-button:active:not(:disabled) {
+    transform: translateY(8px);
+    border-bottom-width: 0px;
+    margin-bottom: 8px;
+}
+
+.theme-button:disabled {
+    background: #7f8c8d;
+    border-color: #95a5a6;
+    color: #bdc3c7;
+    cursor: not-allowed;
+    border-bottom-width: 3px;
+    transform: translateY(5px);
+}
+
+.theme-button-small {
+    background: transparent;
+    border: 2px solid var(--text-color);
+    border-radius: 5px;
+    color: var(--text-color);
+    padding: 8px 15px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1.1rem;
+}
+
+.theme-button-small:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+.theme-button-small.danger {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.theme-button-small.danger:hover {
+    background: var(--accent-color);
+    color: var(--bg-color);
+}
+
+/* JACKPOT OVERLAY (BIG WIN) */
+.jackpot-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(46, 74, 53, 0.95);
+    /* Chalkboard green nearly completely solid */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    border-radius: 10px;
+}
+
+.jackpot-overlay.hidden {
+    display: none;
+}
+
+.confetti-bg {
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    right: -100px;
+    bottom: -100px;
+    background-image:
+        radial-gradient(circle, var(--accent-color) 4px, transparent 5px),
+        radial-gradient(circle, var(--danger-color) 6px, transparent 7px),
+        radial-gradient(circle, white 5px, transparent 6px),
+        radial-gradient(circle, var(--accent-light) 8px, transparent 9px);
+    background-size: 150px 150px;
+    background-position: 0 0, 40px 60px, 130px 20px, 70px 100px;
+    opacity: 0.8;
+    animation: fallingConfetti 10s linear infinite;
+    z-index: -1;
+}
+
+@keyframes fallingConfetti {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(200px);
+    }
+}
+
+/* Universal Falling Money */
+.money-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.money-drop {
+    position: absolute;
+    top: -50px;
+    font-size: 3rem;
+    animation: rainMoney 3s linear infinite;
+}
+
+@keyframes rainMoney {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Chaocit Effect (Filip Rambousek) */
+.chaotic-effect {
+    animation: chaoticShake 0.1s infinite;
+    filter: hue-rotate(90deg) contrast(150%);
+}
+
+@keyframes chaoticShake {
+    0% {
+        transform: translate(5px, 5px) rotate(0deg) scale(1.05);
+    }
+
+    25% {
+        transform: translate(-5px, -5px) rotate(-2deg) scale(0.95) hue-rotate(45deg);
+    }
+
+    50% {
+        transform: translate(-5px, 5px) rotate(2deg) scale(1.05);
+    }
+
+    75% {
+        transform: translate(5px, -5px) rotate(-2deg) scale(0.95) hue-rotate(-45deg);
+    }
+
+    100% {
+        transform: translate(5px, 5px) rotate(0deg) scale(1.05);
+        background-color: rgba(255, 0, 0, 0.5);
+    }
+}
+
+/* ULTRA WIN Effect (Štěpán Petrák) */
+.ultra-win {
+    color: gold !important;
+    text-shadow: 0 0 20px yellow, 0 0 50px orange, 0 0 100px red !important;
+    font-size: 10rem !important;
+    animation: ultraPulse 0.5s infinite alternate !important;
+}
+
+@keyframes ultraPulse {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+.big-win-text {
+    font-family: var(--font-heading);
+    font-size: 8rem;
+    color: var(--accent-color);
+    text-shadow: 5px 5px 0px rgba(0, 0, 0, 0.5);
+    margin: 0;
+    animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+    line-height: 1;
+    z-index: 10;
+}
+
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    70% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.jackpot-name {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    margin: 20px 0;
+    color: var(--text-color);
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px 50px;
+    border-radius: 10px;
+    border: 3px dashed var(--accent-color);
+    text-align: center;
+    animation: slideUp 0.6s ease-out forwards;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.jackpot-subtext {
+    color: var(--accent-light);
+    font-size: 2rem;
+    font-family: var(--font-heading);
+    margin-top: 20px;
+    opacity: 0;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
