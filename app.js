@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let spinCount = 0;
 
     function getRandomSpins() {
-        return Math.floor(Math.random() * 5) + 1; // 1 to 10
+        return Math.floor(Math.random() * 5) + 1; // 1 to 5
     }
 
     let spinsUntilJackpot = getRandomSpins();
