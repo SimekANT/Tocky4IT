@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let spinCount = 0;
 
     function getRandomSpins() {
-        return Math.floor(Math.random() * 10) + 1; // 1 to 10
+        return Math.floor(Math.random() * 5) + 1; // 1 to 10
     }
 
     let spinsUntilJackpot = getRandomSpins();
@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function handleJackpotStop(activeNames, delayMs) {
         // Pick Winner
-        const isMegaWild = Math.random() < 0.05;
+        const isMegaWild = Math.random() < 0.5;
         let winnerObj = null;
         let nameParts = [];
         let finalParts = [];
